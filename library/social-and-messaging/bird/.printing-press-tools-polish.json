@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-05-10T20:21:07.581048Z",
+  "cli_dir": "/Users/studio/printing-press/.runstate/elegant-singing-scroll-e4b716a7/runs/20260510-204705/working/bird-pp-cli",
+  "findings": [
+    {
+      "kind": "missing-read-only",
+      "command": "reconcile",
+      "file": "sms_reconcile.go",
+      "line": 39,
+      "evidence": "name matches read heuristic; no mcp:read-only annotation",
+      "status": "accepted",
+      "note": "Heuristic false positive. The command name 'reconcile' matches the read-shaped pattern, but the body mutates external state when --retry-failed is set: it iterates failed rows and calls sendOneRow which dispatches new outbound SMS via the Bird API. The author already set Annotations[\"mcp:read-only\"] = \"false\" explicitly to record this; the audit's hasReadOnly check only counts \"true\" so it still flags the absence. Adding read-only:true would silence MCP host permission prompts on a tool that can send paid SMS — incorrect classification. Accept as-is."
+    }
+  ],
+  "scorecard_before": {
+    "mcp_description_quality": 9,
+    "captured": "2026-05-10T20:17:52.764784Z"
+  }
+}

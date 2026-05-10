@@ -1,0 +1,6 @@
+{
+  "descriptions": {
+    "workspace_antispam_get": "Read the workspace's anti-spam setting (whether inbound messages are classified for spam). Returns an AntispamSetting object with the boolean `enabled` field. Pair with workspace_antispam_update to toggle the policy. No parameters; the call is scoped to the authenticated workspace.",
+    "workspace_rules_delete": "Delete a single allow or block rule by id from the workspace's allow/block list. Required: rule_id (path) — the rule's UUID, obtainable from workspace_rules_list. Returns no body on success (204). This is a non-reversible deletion; re-add the rule with workspace_rules_create if needed. For bulk removal use workspace_rules_bulk-add with the inverse-kind plan instead of looping this tool."
+  }
+}
