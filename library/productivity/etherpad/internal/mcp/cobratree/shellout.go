@@ -25,6 +25,13 @@ func shellOutToCLI(cliPath func() (string, error), commandPath []string) server.
 		args := req.GetArguments()
 		finalArgs := append([]string{}, prefixArgs...)
 		finalArgs = append(finalArgs, cliArgsFromMCP(args)...)
+		// Intentional escape hatch: the raw `args` string is appended verbatim
+		// so MCP callers can pass CLI flags not modeled in the typed tool
+		// schema (e.g. --select, --limit, --since). Not a shell-injection risk
+		// because exec.CommandContext executes argv directly without a shell,
+		// but it does let the caller reach any global flag of the bound CLI.
+		// Hosts that need a stricter surface should run this MCP behind a
+		// trust boundary they control. Mirrors the printing-press v4 design.
 		if raw, _ := args["args"].(string); strings.TrimSpace(raw) != "" {
 			finalArgs = append(finalArgs, splitShellArgs(raw)...)
 		}

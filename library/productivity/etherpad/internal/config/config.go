@@ -5,6 +5,7 @@ package config
 
 import (
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -15,6 +16,7 @@ import (
 
 type Config struct {
 	BaseURL        string `toml:"base_url"`
+	OIDCIssuer     string `toml:"oidc_issuer,omitempty"`
 	AuthHeaderVal  string `toml:"auth_header"`
 	Headers        map[string]string `toml:"headers,omitempty"`
 	AuthSource     string `toml:"-"`
@@ -25,6 +27,37 @@ type Config struct {
 	ClientSecret   string `toml:"client_secret"`
 	Path           string `toml:"-"`
 	EtherpadOpenid string `toml:"openid"`
+}
+
+// oidcBase returns the host root for OIDC URLs: explicit OIDCIssuer if set,
+// otherwise scheme://host parsed from BaseURL. Empty string if BaseURL is
+// unparseable, in which case callers fall back to the literal default.
+func (c *Config) oidcBase() string {
+	if c.OIDCIssuer != "" {
+		return strings.TrimRight(c.OIDCIssuer, "/")
+	}
+	if u, err := url.Parse(c.BaseURL); err == nil && u.Scheme != "" && u.Host != "" {
+		return u.Scheme + "://" + u.Host
+	}
+	return ""
+}
+
+// AuthURL returns the OIDC authorization endpoint for `auth login`.
+// Defaults to http://localhost:9001/oidc/auth only when BaseURL is unset/unparseable.
+func (c *Config) AuthURL() string {
+	if base := c.oidcBase(); base != "" {
+		return base + "/oidc/auth"
+	}
+	return "http://localhost:9001/oidc/auth"
+}
+
+// TokenURL returns the OIDC token endpoint for code exchange and refresh.
+// Defaults to http://localhost:9001/oidc/token only when BaseURL is unset/unparseable.
+func (c *Config) TokenURL() string {
+	if base := c.oidcBase(); base != "" {
+		return base + "/oidc/token"
+	}
+	return "http://localhost:9001/oidc/token"
 }
 
 func Load(configPath string) (*Config, error) {
@@ -75,6 +108,11 @@ func Load(configPath string) (*Config, error) {
 	// Base URL override (used by printing-press verify to point at mock/test servers)
 	if v := os.Getenv("ETHERPAD_BASE_URL"); v != "" {
 		cfg.BaseURL = v
+	}
+	// OIDC issuer override for deployments where the OIDC provider isn't
+	// hosted at the same scheme://host as the API.
+	if v := os.Getenv("ETHERPAD_OIDC_ISSUER"); v != "" {
+		cfg.OIDCIssuer = v
 	}
 	return cfg, nil
 }
