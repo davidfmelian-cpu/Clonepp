@@ -76,7 +76,7 @@ filing year histogram, and top 5 art units.`,
 
 			for {
 				body := map[string]interface{}{
-					"q": fmt.Sprintf("applicationMetaData.firstApplicantName:%s", assignee),
+					"q": fmt.Sprintf("applicationMetaData.firstApplicantName:\"%s\"", assignee),
 					"pagination": map[string]interface{}{
 						"offset": offset,
 						"limit":  pageSize,
@@ -164,7 +164,7 @@ func extractSearchApps(data json.RawMessage) []map[string]interface{} {
 	// Try wrapped response
 	var wrapper map[string]json.RawMessage
 	if json.Unmarshal(data, &wrapper) == nil {
-		for _, key := range []string{"results", "data", "items", "patentApplications", "applications"} {
+		for _, key := range []string{"patentFileWrapperDataBag", "results", "data", "items", "patentApplications", "applications"} {
 			if raw, ok := wrapper[key]; ok {
 				if json.Unmarshal(raw, &items) == nil && len(items) > 0 {
 					return items
@@ -188,7 +188,7 @@ func computePortfolioStats(assignee string, apps []map[string]interface{}) portf
 
 	for _, app := range apps {
 		// Status classification
-		status := strings.ToLower(extractStringField(app, "applicationStatus", "status", "applicationStatusCategory"))
+		status := strings.ToLower(extractStringField(app, "applicationStatusDescriptionText", "applicationStatus", "status", "applicationStatusCategory"))
 		switch {
 		case strings.Contains(status, "patent") || strings.Contains(status, "granted") || strings.Contains(status, "issued"):
 			stats.GrantedCount++

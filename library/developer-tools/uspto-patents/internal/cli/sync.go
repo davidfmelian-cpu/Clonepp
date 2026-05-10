@@ -529,7 +529,7 @@ func extractPageItems(data json.RawMessage, cursorParam string) ([]json.RawMessa
 	}
 
 	// Try common item keys first (fast path)
-	itemKeys := []string{"data", "results", "items", "records", "nodes", "entries"}
+	itemKeys := []string{"patentFileWrapperDataBag", "patentTrialData", "petitionDecisionData", "bulkDataProductBag", "data", "results", "items", "records", "nodes", "entries"}
 	for _, key := range itemKeys {
 		if raw, ok := envelope[key]; ok {
 			if err := json.Unmarshal(raw, &items); err == nil && len(items) > 0 {
@@ -842,6 +842,12 @@ func syncResourcePath(resource string) (string, error) {
 // flat paths.
 var resourceIDFieldOverrides = map[string]string{
 	"patent-interferences-decisions-search-download": "interferenceNumber",
+	"patent-trials-proceedings-search-download":      "trialNumber",
+	"patent-trials-decisions-search-download":        "trialNumber",
+	"patent-trials-documents-search-download":        "trialNumber",
+	"patent-appeals-decisions-search-download":       "appealNumber",
+	"petition-decisions-search-download":             "petitionDecisionRecordIdentifier",
+	"datasets":                                       "productIdentifier",
 }
 
 // genericIDFieldFallbacks is the runtime safety net for resources that did

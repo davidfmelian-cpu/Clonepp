@@ -67,7 +67,7 @@ Shows new filings, status changes, and removed entries.`,
 			pageSize := 25
 			for {
 				body := map[string]interface{}{
-					"q": fmt.Sprintf("applicationMetaData.firstApplicantName:%s", assignee),
+					"q": fmt.Sprintf("applicationMetaData.firstApplicantName:\"%s\"", assignee),
 					"pagination": map[string]interface{}{
 						"offset": offset,
 						"limit":  pageSize,
@@ -102,7 +102,7 @@ Shows new filings, status changes, and removed entries.`,
 
 			// New and changed
 			for num, app := range currentMap {
-				status := extractStringField(app, "applicationStatus", "status")
+				status := extractStringField(app, "applicationStatusDescriptionText", "applicationStatus", "status")
 				filingDate := extractStringField(app, "filingDate", "applicationFilingDate")
 
 				if since != "" && filingDate != "" && filingDate < since {
@@ -119,7 +119,7 @@ Shows new filings, status changes, and removed entries.`,
 						FilingDate:        filingDate,
 					})
 				} else {
-					prevStatus := extractStringField(prev, "applicationStatus", "status")
+					prevStatus := extractStringField(prev, "applicationStatusDescriptionText", "applicationStatus", "status")
 					if prevStatus != status {
 						diffs = append(diffs, portfolioDiffEntry{
 							ChangeType:        "changed",
