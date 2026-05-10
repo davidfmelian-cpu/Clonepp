@@ -1,7 +1,7 @@
 ---
 name: pp-etherpad
 description: "Printing Press CLI for Etherpad. Etherpad is a real-time collaborative editor scalable to thousands of simultaneous real time users. It provides full..."
-author: "john-mclear"
+author: "John McLear"
 license: "Apache-2.0"
 argument-hint: "<command> [args] | install cli|mcp"
 allowed-tools: "Read Bash"

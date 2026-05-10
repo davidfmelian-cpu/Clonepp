@@ -29,7 +29,7 @@ type Config struct {
 
 func Load(configPath string) (*Config, error) {
 	cfg := &Config{
-		BaseURL: "http://localhost:9005/api/1.3.1",
+		BaseURL: "http://pad-dev.etherpad.org/api/1.3.1",
 	}
 
 	// Resolve config path

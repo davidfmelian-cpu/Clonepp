@@ -4,6 +4,8 @@ Etherpad is a real-time collaborative editor scalable to thousands of simultaneo
 
 Learn more at [Etherpad](https://etherpad.org/).
 
+Printed by [@JohnMcLear](https://github.com/JohnMcLear) (John McLear).
+
 ## Install
 
 The recommended path installs both the `etherpad-pp-cli` binary and the `pp-etherpad` agent skill in one shot:

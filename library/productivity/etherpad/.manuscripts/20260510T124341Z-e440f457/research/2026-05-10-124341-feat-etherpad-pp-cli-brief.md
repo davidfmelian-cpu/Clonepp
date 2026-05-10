@@ -6,7 +6,7 @@
 - **Data profile:** Pads (text + revision history + attribute pool + chat) × authors × groups. Live collab is via socket.io (out of scope here); HTTP API is the management/RPC surface
 
 ## Reachability Risk
-- **LOW** — Etherpad is Apache-2.0, self-hosted, established (15+ year project). HTTP API documented at https://etherpad.org and served from every instance at `/api/openapi.json`. Auth is `apikey` (query, header, or `Authorization: Bearer`); rate limits are operator-configured. Spec was just cleaned up in [#7714](https://github.com/ether/etherpad/pull/7714) — top-level tags, POST-only published surface, every operation summarized. No public sandbox, but every developer has one locally.
+- **LOW** — Etherpad is Apache-2.0, self-hosted, established (15+ year project). HTTP API documented at https://etherpad.org and served from every instance at `/api/openapi.json`. The cleaned spec (post ether/etherpad#7714) is publicly verifiable at https://pad-dev.etherpad.org/api/openapi.json — anyone can `curl` it to confirm the surface this CLI was generated against. Auth is `apikey` (query, header, or `Authorization: Bearer`); rate limits are operator-configured.
 
 ## Top Workflows
 1. **Bulk pad export / instance backup** — sysadmins archiving an entire instance
@@ -34,6 +34,6 @@
 
 ## Codebase Intelligence
 - **Source:** [ether/etherpad](https://github.com/ether/etherpad) (TypeScript/Node.js, Apache-2.0)
-- **Auth:** API key from `APIKEY.txt` on the server; passed as `apikey=` query param, `apikey:` header, or `Authorization: Bearer`. OAuth2/OIDC also supported when `authenticationMethod=sso`.
+- **Auth:** API key from `APIKEY.txt` on the server; passed as `apikey=` query, `apikey:` header, or `Authorization: Bearer`. OAuth2/OIDC also supported when `authenticationMethod=sso`.
 - **Data model:** Pads are revision-keyed text + attribute pool (rich-text annotations as integer references); changesets are operational-transform deltas. HTTP API exposes high-level state but not the OT layer (that's socket.io). Authors are first-class identities decoupled from authentication. Groups multiplex pads for multi-tenant deployments. Sessions tie an author to a group with `validUntil`.
-- **Spec source:** Live `/api/openapi.json` from a running instance. As of #7714 the spec is OpenAPI 3.0.2, top-level tagged (`pad/author/session/group/chat/server`), 50 operations, POST-only in published surface (runtime keeps GET+POST for back-compat).
+- **Spec source:** Live `https://pad-dev.etherpad.org/api/openapi.json` (Etherpad's public develop deploy). Post #7714 the spec is OpenAPI 3.0.2, top-level tagged (`pad/author/session/group/chat/server`), 50 operations, POST-only (runtime keeps GET+POST for back-compat).
