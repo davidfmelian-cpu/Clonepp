@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-09T18:09:53.827608Z",
+  "printing_press_version": "4.2.0",
+  "api_name": "peloton",
+  "display_name": "Peloton",
+  "cli_name": "peloton-pp-cli",
+  "printer": "twidtwid",
+  "printer_name": "Todd Dailey",
+  "spec_path": "/tmp/peloton-spec.yaml",
+  "spec_format": "internal",
+  "spec_checksum": "sha256:e75d75c4e326b084ac41b5c769e4acfdfcd7bf958200b614eb81122a5cdb836b",
+  "category": "other",
+  "description": "Workout, ride, and music history from your Peloton account in the terminal. First catalog CLI to harvest the Auth0 SPA bearer token from a browser session, then mirror history into a local SQLite store with FTS5 search.",
+  "mcp_binary": "peloton-pp-mcp",
+  "mcp_tool_count": 4,
+  "mcp_ready": "full",
+  "api_version": "0.1.0",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "PELOTON_USERNAME",
+    "PELOTON_PASSWORD",
+    "PELOTON_TOKEN"
+  ],
+  "auth_env_var_specs": [
+    {
+      "name": "PELOTON_USERNAME",
+      "kind": "auth_flow_input",
+      "required": false,
+      "sensitive": false,
+      "description": "Peloton account email or username consumed by `auth login` to pre-fill the Auth0 sign-in form. Optional — you can sign in by hand inside the spawned Chrome window."
+    },
+    {
+      "name": "PELOTON_PASSWORD",
+      "kind": "auth_flow_input",
+      "required": false,
+      "sensitive": true,
+      "description": "Peloton account password consumed by `auth login` to pre-fill the Auth0 sign-in form. Optional — you can sign in by hand."
+    },
+    {
+      "name": "PELOTON_TOKEN",
+      "kind": "harvested",
+      "required": false,
+      "sensitive": true,
+      "description": "Bearer token populated automatically by `auth login` and read by authenticated commands. Do not set manually — use `auth login` instead. The token is the Auth0 SPA `body.access_token` extracted from the `@@auth0spajs@@::<client_id>::https://api.onepeloton.com/::openid offline_access` localStorage entry; lifetime is ~1 hour Peloton-side."
+    }
+  ],
+  "run_id": "20260509-172619",
+  "novel_features": [
+    {
+      "name": "Auth0 SPA bearer-token harvest",
+      "command": "auth login",
+      "description": "Spawns Chrome via chromedp, lets the user sign in to members.onepeloton.com normally, then extracts the Auth0 SPA `body.access_token` from the @@auth0spajs@@::<client_id>::https://api.onepeloton.com/::openid offline_access localStorage entry. Discovers the Auth0 client_id at runtime; strips the auth0|<id> prefix from the cached profile so /api/user/{id}/workouts accepts the bare id."
+    },
+    {
+      "name": "Liked-songs cross-ride digest",
+      "command": "discoveries",
+      "description": "Walks the most-recent N workouts, fetches each ride playlist in parallel, collects songs flagged liked=true in-class, and dedupes by song id with a times_played counter across the scanned window. No Peloton UI surfaces this view; likes are stored Peloton-side per ride playback rather than per-song globally."
+    }
+  ]
+}
