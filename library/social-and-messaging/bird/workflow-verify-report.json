@@ -1,0 +1,8 @@
+{
+  "dir": "/Users/studio/printing-press/.runstate/elegant-singing-scroll-e4b716a7/runs/20260510-204705/working/bird-pp-cli",
+  "workflows": null,
+  "verdict": "workflow-pass",
+  "issues": [
+    "no workflow manifest found, skipping"
+  ]
+}
