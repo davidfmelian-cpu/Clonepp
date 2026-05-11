@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-09T18:09:29.310416Z",
+  "printing_press_version": "4.2.0",
+  "category": "social-and-messaging",
+  "api_name": "multimail",
+  "display_name": "Multimail",
+  "cli_name": "multimail-pp-cli",
+  "owner": "h179922",
+  "printer_name": "H179922",
+  "spec_path": "/tmp/multimail-openapi.json",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:1ef613e9984cecb7aed2292701ba4f4a7733ed36cd23e81df7708c92cd430e31",
+  "mcp_binary": "multimail-pp-mcp",
+  "mcp_tool_count": 77,
+  "mcp_ready": "full",
+  "api_version": "2.0.0",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "MULTIMAIL_BEARER_AUTH"
+  ],
+  "printer": "H179922",
+  "run_id": "20260507-194146",
+  "novel_features": [
+    {
+      "name": "Inbox health composite score",
+      "command": "mm health"
+    },
+    {
+      "name": "Stale thread detection",
+      "command": "mm stale"
+    },
+    {
+      "name": "Oversight dashboard",
+      "command": "mm oversight summary"
+    },
+    {
+      "name": "Trust ladder status",
+      "command": "mm trust status"
+    },
+    {
+      "name": "Quota forecast",
+      "command": "mm quota forecast"
+    },
+    {
+      "name": "Send analytics",
+      "command": "mm stats"
+    },
+    {
+      "name": "Offline email search",
+      "command": "mm search"
+    },
+    {
+      "name": "Incremental sync",
+      "command": "mm sync"
+    }
+  ]
+}
