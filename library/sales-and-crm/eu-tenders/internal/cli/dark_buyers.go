@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/store"
+	"eu-tenders-pp-cli/internal/store"
 
 	"github.com/spf13/cobra"
 )
@@ -78,7 +78,7 @@ Examples:
 				params = append(params, since)
 			}
 
-			q += fmt.Sprintf(" GROUP BY buyer_name HAVING COUNT(*) >= %d\n), buyer_awards AS (\n", minCalls)
+			q += fmt.Sprintf(" GROUP BY buyer_name, buyer_country HAVING COUNT(*) >= %d\n), buyer_awards AS (\n", minCalls)
 			q += `SELECT buyer_name, buyer_country, COUNT(*) as award_count,
 				COUNT(DISTINCT winner_name) as unique_winners
 				FROM notices WHERE notice_type='can-standard'`
@@ -97,13 +97,13 @@ Examples:
 			}
 
 			q += `
-				GROUP BY buyer_name
+				GROUP BY buyer_name, buyer_country
 			)
 			SELECT c.buyer_name, c.call_count,
 				COALESCE(a.award_count, 0) as awards,
 				COALESCE(a.unique_winners, 0) as unique_winners,
 				ROUND(COALESCE(a.award_count,0)*100.0/c.call_count, 1) as award_rate
-			FROM buyer_calls c LEFT JOIN buyer_awards a ON c.buyer_name=a.buyer_name
+			FROM buyer_calls c LEFT JOIN buyer_awards a ON c.buyer_name=a.buyer_name AND c.buyer_country=a.buyer_country
 			WHERE COALESCE(a.award_count,0)*100.0/c.call_count < 50
 			   OR COALESCE(a.unique_winners, 0) <= 1
 			ORDER BY award_rate ASC

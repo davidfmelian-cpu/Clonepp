@@ -1,4 +1,4 @@
-module github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders
+module eu-tenders-pp-cli
 
 go 1.26.3
 

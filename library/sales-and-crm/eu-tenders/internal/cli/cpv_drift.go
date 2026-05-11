@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/store"
+	"eu-tenders-pp-cli/internal/store"
 
 	"github.com/spf13/cobra"
 )
@@ -70,14 +70,23 @@ Examples:
 				valueExpr = "COUNT"
 			}
 
+			currentYear := time.Now().Year()
+			years := [4]int{currentYear - 3, currentYear - 2, currentYear - 1, currentYear}
+			valueCase := "contract_value"
+			if metric == "count" {
+				valueCase = "1"
+			}
 			q := fmt.Sprintf(`SELECT cpv_code,
-				%s(CASE WHEN strftime('%%Y', publication_date)='2022' THEN CASE WHEN '%s'='value' THEN contract_value ELSE 1 END ELSE 0 END) as y2022,
-				%s(CASE WHEN strftime('%%Y', publication_date)='2023' THEN CASE WHEN '%s'='value' THEN contract_value ELSE 1 END ELSE 0 END) as y2023,
-				%s(CASE WHEN strftime('%%Y', publication_date)='2024' THEN CASE WHEN '%s'='value' THEN contract_value ELSE 1 END ELSE 0 END) as y2024,
-				%s(CASE WHEN strftime('%%Y', publication_date)='2025' THEN CASE WHEN '%s'='value' THEN contract_value ELSE 1 END ELSE 0 END) as y2025,
+				%s(CASE WHEN strftime('%%Y', publication_date)='%d' THEN %s ELSE 0 END) as y%d,
+				%s(CASE WHEN strftime('%%Y', publication_date)='%d' THEN %s ELSE 0 END) as y%d,
+				%s(CASE WHEN strftime('%%Y', publication_date)='%d' THEN %s ELSE 0 END) as y%d,
+				%s(CASE WHEN strftime('%%Y', publication_date)='%d' THEN %s ELSE 0 END) as y%d,
 				COUNT(*) as total
 				FROM notices WHERE publication_date >= ?`,
-				valueExpr, metric, valueExpr, metric, valueExpr, metric, valueExpr, metric)
+				valueExpr, years[0], valueCase, years[0],
+				valueExpr, years[1], valueCase, years[1],
+				valueExpr, years[2], valueCase, years[2],
+				valueExpr, years[3], valueCase, years[3])
 
 			params := []interface{}{since}
 
@@ -98,10 +107,10 @@ Examples:
 			type driftRow struct {
 				CPVCode     string  `json:"cpv_code"`
 				Description string  `json:"description"`
-				Y2022       float64 `json:"y2022"`
-				Y2023       float64 `json:"y2023"`
-				Y2024       float64 `json:"y2024"`
-				Y2025       float64 `json:"y2025"`
+				Y0          float64 `json:"y0"`
+				Y1          float64 `json:"y1"`
+				Y2          float64 `json:"y2"`
+				Y3          float64 `json:"y3"`
 				Total       int     `json:"total"`
 				Trend       string  `json:"trend"`
 			}
@@ -109,11 +118,11 @@ Examples:
 			var results []driftRow
 			for rows.Next() {
 				var r driftRow
-				if err := rows.Scan(&r.CPVCode, &r.Y2022, &r.Y2023, &r.Y2024, &r.Y2025, &r.Total); err != nil {
+				if err := rows.Scan(&r.CPVCode, &r.Y0, &r.Y1, &r.Y2, &r.Y3, &r.Total); err != nil {
 					continue
 				}
 				r.Description = cpvDescription(r.CPVCode)
-				r.Trend = computeTrend(r.Y2022, r.Y2023, r.Y2024, r.Y2025)
+				r.Trend = computeTrend(r.Y0, r.Y1, r.Y2, r.Y3)
 				results = append(results, r)
 			}
 
@@ -129,12 +138,12 @@ Examples:
 			}
 
 			tw := newTabWriter(cmd.OutOrStdout())
-			fmt.Fprintln(tw, "CPV\tDESCRIPTION\t2022\t2023\t2024\t2025\tTREND")
+			fmt.Fprintf(tw, "CPV\tDESCRIPTION\t%d\t%d\t%d\t%d\tTREND\n", years[0], years[1], years[2], years[3])
 			for _, r := range results {
 				fmt.Fprintf(tw, "%s\t%s\t%.0f\t%.0f\t%.0f\t%.0f\t%s\n",
 					r.CPVCode,
 					truncate(r.Description, 35),
-					r.Y2022, r.Y2023, r.Y2024, r.Y2025,
+					r.Y0, r.Y1, r.Y2, r.Y3,
 					r.Trend,
 				)
 			}

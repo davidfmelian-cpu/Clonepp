@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/cli"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/client"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/config"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/mcp/cobratree"
+	"eu-tenders-pp-cli/internal/cli"
+	"eu-tenders-pp-cli/internal/client"
+	"eu-tenders-pp-cli/internal/config"
+	"eu-tenders-pp-cli/internal/mcp/cobratree"
 	mcplib "github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 )

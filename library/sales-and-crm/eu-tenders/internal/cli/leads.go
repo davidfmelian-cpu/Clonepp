@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/store"
+	"eu-tenders-pp-cli/internal/store"
 
 	"github.com/spf13/cobra"
 )

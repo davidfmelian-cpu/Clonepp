@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	mcptools "github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/mcp"
+	mcptools "eu-tenders-pp-cli/internal/mcp"
 	"github.com/mark3labs/mcp-go/server"
 )
 

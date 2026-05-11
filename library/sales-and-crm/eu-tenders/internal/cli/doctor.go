@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/client"
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/config"
+	"eu-tenders-pp-cli/internal/client"
+	"eu-tenders-pp-cli/internal/config"
 	"github.com/spf13/cobra"
 )
 
