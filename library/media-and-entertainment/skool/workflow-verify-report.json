@@ -1,0 +1,8 @@
+{
+  "dir": "/Users/zainhaseeb/printing-press/.publish/printing-press-library/library/media-and-entertainment/skool",
+  "workflows": null,
+  "verdict": "workflow-pass",
+  "issues": [
+    "no workflow manifest found, skipping"
+  ]
+}
