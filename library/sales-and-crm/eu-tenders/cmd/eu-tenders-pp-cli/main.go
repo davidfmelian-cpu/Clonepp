@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mvanhorn/printing-press-library/library/sales-and-crm/eu-tenders/internal/cli"
+	"eu-tenders-pp-cli/internal/cli"
 )
 
 func main() {

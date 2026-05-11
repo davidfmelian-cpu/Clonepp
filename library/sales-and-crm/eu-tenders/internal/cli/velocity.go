@@ -104,9 +104,53 @@ Examples:
 				results = append(results, r)
 			}
 
+			// --compare: query the prior period (same duration, shifted back).
+			var priorResults []weekRow
+			if compare != "" {
+				shift, err := parseCompareShift(compare)
+				if err != nil {
+					return fmt.Errorf("invalid --compare %q: use e.g. 1y, 90d", compare)
+				}
+				pq := `SELECT strftime('%Y-W%W', publication_date) as week,
+					COUNT(*) as total,
+					SUM(CASE WHEN notice_type='cn-standard' THEN 1 ELSE 0 END) as calls,
+					SUM(CASE WHEN notice_type='can-standard' THEN 1 ELSE 0 END) as awards
+					FROM notices
+					WHERE publication_date >= date('now', ?, ?)
+					  AND publication_date < date('now', ?)`
+				pparams := []interface{}{shift, sqlInterval, shift}
+				if countryUpper != "" {
+					pq += " AND buyer_country=?"
+					pparams = append(pparams, countryUpper)
+				}
+				if cpvPat != "%" && cpvPat != "" {
+					pq += " AND cpv_code LIKE ?"
+					pparams = append(pparams, cpvPat)
+				}
+				pq += " GROUP BY week ORDER BY week"
+				prows, err := st.DB().Query(pq, pparams...)
+				if err != nil {
+					return fmt.Errorf("query prior period: %w", err)
+				}
+				defer prows.Close()
+				for prows.Next() {
+					var r weekRow
+					if err := prows.Scan(&r.Week, &r.Total, &r.Calls, &r.Awards); err != nil {
+						continue
+					}
+					priorResults = append(priorResults, r)
+				}
+			}
+
 			if flags.asJSON {
 				enc := json.NewEncoder(cmd.OutOrStdout())
 				enc.SetIndent("", "  ")
+				if compare != "" {
+					return enc.Encode(map[string]interface{}{
+						"current": results,
+						"prior":   priorResults,
+					})
+				}
 				return enc.Encode(results)
 			}
 
@@ -116,7 +160,25 @@ Examples:
 			}
 
 			tw := newTabWriter(cmd.OutOrStdout())
-			if humanFriendly {
+			if compare != "" {
+				fmt.Fprintln(tw, "WEEK\tCALLS\tAWARDS\tTOTAL\tPRIOR WEEK\tPRIOR CALLS\tPRIOR AWARDS\tPRIOR TOTAL")
+				n := len(results)
+				if len(priorResults) < n {
+					n = len(priorResults)
+				}
+				for i := 0; i < n; i++ {
+					cur, pri := results[i], priorResults[i]
+					fmt.Fprintf(tw, "%s\t%d\t%d\t%d\t%s\t%d\t%d\t%d\n",
+						cur.Week, cur.Calls, cur.Awards, cur.Total,
+						pri.Week, pri.Calls, pri.Awards, pri.Total)
+				}
+				// Print any remaining current rows without a prior counterpart.
+				for i := n; i < len(results); i++ {
+					cur := results[i]
+					fmt.Fprintf(tw, "%s\t%d\t%d\t%d\t-\t-\t-\t-\n",
+						cur.Week, cur.Calls, cur.Awards, cur.Total)
+				}
+			} else if humanFriendly {
 				fmt.Fprintln(tw, "WEEK\tCALLS\tAWARDS\tTOTAL\tSPARKLINE")
 				totals := make([]int, len(results))
 				for i, r := range results {
@@ -156,6 +218,19 @@ func parseWindowInterval(w string) (string, error) {
 		return fmt.Sprintf("-%s days", n), nil
 	}
 	return "", fmt.Errorf("unsupported format")
+}
+
+// parseCompareShift converts "1y" → "-1 years" or "90d" → "-90 days" for SQLite date().
+func parseCompareShift(s string) (string, error) {
+	s = strings.TrimSpace(strings.ToLower(s))
+	if strings.HasSuffix(s, "y") {
+		n := strings.TrimSuffix(s, "y")
+		if n == "" {
+			return "", fmt.Errorf("empty number")
+		}
+		return fmt.Sprintf("-%s years", n), nil
+	}
+	return parseWindowInterval(s)
 }
 
 // sparkline converts a slice of ints to Unicode block characters.
