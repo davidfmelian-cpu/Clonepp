@@ -1,0 +1,2188 @@
+{
+  "tools": [
+    {
+      "name": "analytics",
+      "description": "Analyze locally synced data with count, group-by, and summary operations.\nData must be synced first with the sync command.",
+      "parameters": {
+        "properties": {
+          "agent": {
+            "description": "Set all agent-friendly defaults (--json --compact --no-input --no-color --yes) (default: false)",
+            "type": "boolean"
+          },
+          "compact": {
+            "description": "Return only key fields (id, name, status, timestamps) for minimal token usage (default: false)",
+            "type": "boolean"
+          },
+          "config": {
+            "description": "Config file path",
+            "type": "string"
+          },
+          "csv": {
+            "description": "Output as CSV (table and array responses) (default: false)",
+            "type": "boolean"
+          },
+          "data-source": {
+            "description": "Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default: auto)",
+            "type": "string"
+          },
+          "db": {
+            "description": "Database path",
+            "type": "string"
+          },
+          "deliver": {
+            "description": "Route output to a sink: stdout (default), file:<path>, webhook:<url>",
+            "type": "string"
+          },
+          "dry-run": {
+            "description": "Show request without sending (default: false)",
+            "type": "boolean"
+          },
+          "group-by": {
+            "description": "Field to group by",
+            "type": "string"
+          },
+          "human-friendly": {
+            "description": "Enable colored output and rich formatting (default: false)",
+            "type": "boolean"
+          },
+          "idempotent": {
+            "description": "Treat already-existing create results as a successful no-op (default: false)",
+            "type": "boolean"
+          },
+          "json": {
+            "description": "Output as JSON (default: false)",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Max groups to show (default: 25)",
+            "type": "number"
+          },
+          "no-cache": {
+            "description": "Bypass response cache (default: false)",
+            "type": "boolean"
+          },
+          "no-color": {
+            "description": "Disable colored output (default: false)",
+            "type": "boolean"
+          },
+          "no-input": {
+            "description": "Disable all interactive prompts (for CI/agents) (default: false)",
+            "type": "boolean"
+          },
+          "plain": {
+            "description": "Output as plain tab-separated text (default: false)",
+            "type": "boolean"
+          },
+          "profile": {
+            "description": "Apply values from a saved profile (see 'uspto-patents-pp-cli profile list')",
+            "type": "string"
+          },
+          "quiet": {
+            "description": "Bare output, one value per line (default: false)",
+            "type": "boolean"
+          },
+          "rate-limit": {
+            "description": "Max requests per second (0 to disable) (default: 0)",
+            "type": "number"
+          },
+          "select": {
+            "description": "Comma-separated fields to include in output (e.g. --select id,name,status)",
+            "type": "string"
+          },
+          "timeout": {
+            "description": "Request timeout (default: 30s)",
+            "type": "string"
+          },
+          "type": {
+            "description": "Resource type to analyze",
+            "type": "string"
+          },
+          "yes": {
+            "description": "Skip confirmation prompts (for agents and scripts) (default: false)",
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "context",
+      "description": "Get API domain context: resource taxonomy, auth requirements, query tips, and unique capabilities. Call this first.",
+      "parameters": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "datasets_get",
+      "description": "Bulk data- find a product by its identifier (shortName). Required: productIdentifier. Optional: fileDataFromDate, fileDataToDate, offset (plus 3 more). Returns the BdssResponseProductBag.",
+      "parameters": {
+        "properties": {
+          "fileDataFromDate": {
+            "description": "fileDataFromDate",
+            "type": "string"
+          },
+          "fileDataToDate": {
+            "description": "fileDataToDate",
+            "type": "string"
+          },
+          "includeFiles": {
+            "description": "value true if product files should be included or false if they should be omitted from the response",
+            "type": "string"
+          },
+          "latest": {
+            "description": "value is true if only the latest product file should be returned for this specific product",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Number of product file records to collect",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Number of product file records to skip",
+            "type": "string"
+          },
+          "productIdentifier": {
+            "description": "productIdentifier represents product Short name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productIdentifier"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "datasets_get-products",
+      "description": "Returns a 302 redirect to the actual download location for the given productIdentifier and fileName. Required: productIdentifier, fileName.",
+      "parameters": {
+        "properties": {
+          "fileName": {
+            "description": "File name",
+            "type": "string"
+          },
+          "productIdentifier": {
+            "description": "Product identifier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productIdentifier",
+          "fileName"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "datasets_list",
+      "description": "Query parameters are optional. When no query parameters supplied, top 25 applications are returned. Optional: q, sort, offset (plus 5 more). Returns the BdssResponseBag.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "import",
+      "description": "Import data from a JSONL file by issuing POST requests for each record.\nEach line must be a valid JSON object. Failed records are logged to stderr\nbut do not stop the import.",
+      "parameters": {
+        "properties": {
+          "agent": {
+            "description": "Set all agent-friendly defaults (--json --compact --no-input --no-color --yes) (default: false)",
+            "type": "boolean"
+          },
+          "args": {
+            "description": "Additional positional arguments or raw CLI flags to append to the command.",
+            "type": "string"
+          },
+          "batch-size": {
+            "description": "Records per batch (future: batch API support) (default: 1)",
+            "type": "number"
+          },
+          "compact": {
+            "description": "Return only key fields (id, name, status, timestamps) for minimal token usage (default: false)",
+            "type": "boolean"
+          },
+          "config": {
+            "description": "Config file path",
+            "type": "string"
+          },
+          "csv": {
+            "description": "Output as CSV (table and array responses) (default: false)",
+            "type": "boolean"
+          },
+          "data-source": {
+            "description": "Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default: auto)",
+            "type": "string"
+          },
+          "deliver": {
+            "description": "Route output to a sink: stdout (default), file:<path>, webhook:<url>",
+            "type": "string"
+          },
+          "dry-run": {
+            "description": "Preview import without sending requests (default: false)",
+            "type": "boolean"
+          },
+          "human-friendly": {
+            "description": "Enable colored output and rich formatting (default: false)",
+            "type": "boolean"
+          },
+          "idempotent": {
+            "description": "Treat already-existing create results as a successful no-op (default: false)",
+            "type": "boolean"
+          },
+          "input": {
+            "description": "Input JSONL file path (use - for stdin)",
+            "type": "string"
+          },
+          "json": {
+            "description": "Output as JSON (default: false)",
+            "type": "boolean"
+          },
+          "no-cache": {
+            "description": "Bypass response cache (default: false)",
+            "type": "boolean"
+          },
+          "no-color": {
+            "description": "Disable colored output (default: false)",
+            "type": "boolean"
+          },
+          "no-input": {
+            "description": "Disable all interactive prompts (for CI/agents) (default: false)",
+            "type": "boolean"
+          },
+          "plain": {
+            "description": "Output as plain tab-separated text (default: false)",
+            "type": "boolean"
+          },
+          "profile": {
+            "description": "Apply values from a saved profile (see 'uspto-patents-pp-cli profile list')",
+            "type": "string"
+          },
+          "quiet": {
+            "description": "Bare output, one value per line (default: false)",
+            "type": "boolean"
+          },
+          "rate-limit": {
+            "description": "Max requests per second (0 to disable) (default: 0)",
+            "type": "number"
+          },
+          "select": {
+            "description": "Comma-separated fields to include in output (e.g. --select id,name,status)",
+            "type": "string"
+          },
+          "timeout": {
+            "description": "Request timeout (default: 30s)",
+            "type": "string"
+          },
+          "yes": {
+            "description": "Skip confirmation prompts (for agents and scripts) (default: false)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create",
+      "description": "Search patent application status codes and status code description. Optional: pagination, q. Returns the new StatusCodeSearchResponse.",
+      "parameters": {
+        "properties": {
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-appeals",
+      "description": "Search appeals decisions using json payload. Optional: facets, fields, filters (plus 4 more). Returns the new AppealDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "Facets",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-appeals-2",
+      "description": "Download appeals decisions search results in json or csv format using json payload. Optional: fields, filters, format (plus 4 more). Returns the new AppealDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download format. csv or json",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-applications",
+      "description": "Search patent applications by supplying json payload. Optional: facets, fields, filters (plus 4 more). Returns the new PatentDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "Facets",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-applications-2",
+      "description": "Download patent data by supplying json payload. Optional: fields, filters, format (plus 4 more). Returns the new PatentDataResponse.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download format. csv or json",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-interferences",
+      "description": "Request body matches PatentSearchRequest; example tailored for interferences. Optional: facets, fields, filters (plus 4 more). Returns the new InterferenceDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "Facets",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-interferences-2",
+      "description": "Download interferences decisions search results in json or csv format using json payload. Optional: fields, filters, format (plus 4 more). Returns the new InterferenceDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download format. csv or json",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-trials",
+      "description": "Search trials decisions documents using json payload. Optional: facets, fields, filters (plus 4 more). Returns the new DecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "Facets",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-trials-2",
+      "description": "Search trials documents using json payload. Optional: facets, fields, filters (plus 4 more). Returns the new DocumentDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "Facets",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-trials-3",
+      "description": "Search trials proceedings using json payload. Optional: facets, fields, filters (plus 4 more). Returns the new ProceedingDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "Facets",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-trials-4",
+      "description": "Download trials decisions documents search results in json or csv format using json payload. Optional: fields, filters, format (plus 4 more). Returns the new DecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download format. csv or json",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-trials-5",
+      "description": "Download trials documents search results in json or csv format using json payload. Optional: fields, filters, format (plus 4 more). Returns the new DocumentDataResponse.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download format. csv or json",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_create-trials-6",
+      "description": "Download trials proceedings search results in json or csv format using json payload. Optional: fields, filters, format (plus 4 more). Returns the new ProceedingDataResponse.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download format. csv or json",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get",
+      "description": "Patent application data for a provided application number. Required: applicationNumberText. Returns the PatentDataResponse.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "Patent application number. <b>Note</b>:Application number having special character e.g PCT/BR00/000001 must be...",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-appeals",
+      "description": "Retrieve appeals decisions by document Identifier. Required: documentIdentifier. Returns the AppealDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "documentIdentifier": {
+            "description": "document Identifier.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "documentIdentifier"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-appeals-2",
+      "description": "Retrieve appeals decisions by appeal number. Required: appealNumber. Returns the AppealDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "appealNumber": {
+            "description": "Appeal number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "appealNumber"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-applications",
+      "description": "Get patent term adjustment data for an application number. Required: applicationNumberText. Returns the PatentGetApplicationsResponse.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "Patent application number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-applications-2",
+      "description": "Get patent assignment data for an application number. Required: applicationNumberText. Returns the PatentGetApplications2Response.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "Patent application number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-applications-3",
+      "description": "Associated (pgpub, grant) documents meta-data for an application. Required: applicationNumberText. Returns the PatentGetApplications3Response.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "application number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-applications-4",
+      "description": "Get attorney/agent data for an application number. Required: applicationNumberText. Returns the PatentGetApplications4Response.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "Patent application number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-applications-5",
+      "description": "Get continuity data for an application number. Required: applicationNumberText. Returns the PatentGetApplications5Response.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "Patent application number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-applications-6",
+      "description": "Documents details for an application number. Required: applicationNumberText. Optional: documentCodes, officialDateFrom, officialDateTo. Returns the DocumentBag.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "application number",
+            "type": "string"
+          },
+          "documentCodes": {
+            "description": "single or multiple comma separated document codes",
+            "type": "string"
+          },
+          "officialDateFrom": {
+            "description": "Search by document official date from",
+            "type": "string"
+          },
+          "officialDateTo": {
+            "description": "Search by document official date to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-applications-7",
+      "description": "Get foreign-priority data for an application number. Required: applicationNumberText. Returns the PatentGetApplications7Response.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "Patent application number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-applications-8",
+      "description": "Get patent application meta data. Required: applicationNumberText. Returns the PatentGetApplications8Response.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "Patent application number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-applications-9",
+      "description": "Get transaction data for an application number. Required: applicationNumberText. Returns the PatentGetApplications9Response.",
+      "parameters": {
+        "properties": {
+          "applicationNumberText": {
+            "description": "Patent application number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationNumberText"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-interferences",
+      "description": "Returns a single interference decision document for the provided `documentIdentifier`. Required: documentIdentifier.",
+      "parameters": {
+        "properties": {
+          "documentIdentifier": {
+            "description": "Unique document identifier (opaque string).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "documentIdentifier"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-interferences-2",
+      "description": "Returns one or more interference decision records for the provided `interferenceNumber`. Required: interferenceNumber.",
+      "parameters": {
+        "properties": {
+          "interferenceNumber": {
+            "description": "Interference number (e.g., 103751).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "interferenceNumber"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-trials",
+      "description": "Retrieve a single trials decisions document by document identifier. Required: documentIdentifier. Returns the DecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "documentIdentifier": {
+            "description": "Document identifier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "documentIdentifier"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-trials-2",
+      "description": "Retrieve a single trials document by document identifier. Required: documentIdentifier. Returns the DocumentDataResponse.",
+      "parameters": {
+        "properties": {
+          "documentIdentifier": {
+            "description": "document Identifier.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "documentIdentifier"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-trials-3",
+      "description": "Retrieve a single trials proceeding by trial number. Required: trialNumber. Returns the ProceedingDataResponse.",
+      "parameters": {
+        "properties": {
+          "trialNumber": {
+            "description": "trialNumber number.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trialNumber"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-trials-4",
+      "description": "Retrieve all trials decisions documents by trial number. Required: trialNumber. Returns the DecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "trialNumber": {
+            "description": "Trial number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trialNumber"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_get-trials-5",
+      "description": "Retrieve all trials documents by trial number. Required: trialNumber. Returns the DocumentDataResponse.",
+      "parameters": {
+        "properties": {
+          "trialNumber": {
+            "description": "trialNumber number.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trialNumber"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list",
+      "description": "Search patent application status codes and status code description. Optional: q, offset, limit. Returns the StatusCodeSearchResponse.",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-appeals",
+      "description": "Search appeals decisions using query parameters. Optional: q, sort, offset (plus 5 more). Returns the AppealDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-appeals-2",
+      "description": "Download appeals decisions search results in json or csv format using query parameters. Optional: q, sort, offset (plus 5 more). Returns the AppealDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download Format",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-applications",
+      "description": "Query parameters are optional. When no query parameters supplied, top 25 applications are returned. Optional: q, sort, offset (plus 5 more). Returns the PatentDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-applications-2",
+      "description": "Query parameters are optional. When no query parameters supplied, top 25 applications are returned. Optional: q, sort, offset (plus 5 more). Returns the PatentDataResponse.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Limits the response by specifying fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download Format",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Page number to begin with",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-interferences",
+      "description": "Query interference decisions (decision type/category, party names, date ranges, etc.). Optional: q, sort, offset (plus 5 more). Returns the InterferenceDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-interferences-2",
+      "description": "Download interferences decisions search results in json or csv format using query parameters. Optional: q, sort, offset (plus 6 more). Returns the InterferenceDecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download Format",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-trials",
+      "description": "Search trials decisions documents using query parameters. Optional: q, sort, offset (plus 5 more). Returns the DecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-trials-2",
+      "description": "Search trials documents using query parameters. Optional: q, sort, offset (plus 5 more). Returns the DocumentDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-trials-3",
+      "description": "Search trials proceedings using query parameters. Optional: q, sort, offset (plus 5 more). Returns the ProceedingDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-trials-4",
+      "description": "Download trials decisions documents search results in json or csv format using query parameters. Optional: q, sort, offset (plus 6 more). Returns the DecisionDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download Format",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-trials-5",
+      "description": "Download trials document search results in json or csv format using query parameters. Optional: q, sort, offset (plus 6 more). Returns the DocumentDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download Format",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "patent_list-trials-6",
+      "description": "Download trials proceedings search results in json or csv format using query parameters. Optional: q, sort, offset (plus 6 more). Returns the ProceedingDataResponse.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying which fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download Format",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "petition_create",
+      "description": "Search petition decision applications by supplying json payload. Optional: facets, fields, filters (plus 4 more). Returns the new PetitionDecisionResponseBag.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "Facets",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "petition_create-decisions",
+      "description": "Download petition decision data by supplying json payload. Optional: fields, filters, format (plus 4 more). Returns the new PetitionDecisionResponseBag.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Fields",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filters",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download format. pdf,xml or docs",
+            "type": "string"
+          },
+          "pagination": {
+            "description": "Pagination information.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Search by field value or pass opensearch string query syntax",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Range filters",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "petition_get",
+      "description": "Petition decision application data for a provided application number. Required: petitionDecisionRecordIdentifier. Optional: includeDocuments. Returns the PetitionDecisionIdentifierResponseBag.",
+      "parameters": {
+        "properties": {
+          "includeDocuments": {
+            "description": "This is a true or false...yes to include petition decision documents in the response and no to omit the petition...",
+            "type": "string"
+          },
+          "petitionDecisionRecordIdentifier": {
+            "description": "Petition Decision number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "petitionDecisionRecordIdentifier"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "petition_list",
+      "description": "Query parameters are optional. When no query parameters supplied, top 25 petition decisions are returned. Optional: q, sort, offset (plus 5 more). Returns the PetitionDecisionResponseBag.",
+      "parameters": {
+        "properties": {
+          "facets": {
+            "description": "List of fields names to be faceted upon separated by comma (<b>,</b>)",
+            "type": "string"
+          },
+          "fields": {
+            "description": "Limits the response by specifying fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "petition_list-decisions",
+      "description": "Query parameters are optional. When no query parameters supplied, top 25 petition decisions are returned. Optional: q, sort, offset (plus 5 more). Returns the PetitionDecisionResponseBag.",
+      "parameters": {
+        "properties": {
+          "fields": {
+            "description": "Limits the response by specifying fields from dataset should be included.",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Filter data by supplying filter parameter. Provide field name and its value",
+            "type": "string"
+          },
+          "format": {
+            "description": "Download Format",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Limit the number of results returned",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Position in the dataset of a particular record",
+            "type": "string"
+          },
+          "q": {
+            "description": "A search query string which accepts boolean operators (AND, OR, NOT), wildcards (*), and...",
+            "type": "string"
+          },
+          "rangeFilters": {
+            "description": "Filter the data by supplying range of values. Applicable for number and date type fields.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "field to be sorted followed by sort order",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "search",
+      "description": "Full-text search across all synced data. Faster than paginating list endpoints. Requires sync first.",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "description": "Max results (default 25)",
+            "type": "number"
+          },
+          "query": {
+            "description": "Search query (supports FTS5 syntax: AND, OR, NOT, quotes for phrases)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "sql",
+      "description": "Run read-only SQL against local database. Use for ad-hoc analysis, aggregations, and joins across synced resources. Requires sync first.",
+      "parameters": {
+        "properties": {
+          "query": {
+            "description": "SQL query (SELECT or WITH...SELECT). Tables match resource names.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "sync",
+      "description": "Sync data from the API into a local SQLite database. Supports resumable\nincremental sync (only fetches new data since last sync) and full resync.\nOnce synced, use the 'search' command for instant full-text search.\n\nExit codes & warnings:\n  Resources the API denies access to (HTTP 403, or HTTP 400 with an\n  access-policy body) are reported as warnings rather than failing the\n  run. In --json mode each is emitted as a {\"event\":\"sync_warning\",...}\n  line carrying status, reason, and message fields, and a final\n  {\"event\":\"sync_summary\",...} aggregates the run.\n\n  Exit 0 when at least one resource synced and no resource flagged in\n  the spec as critical (x-critical: true) failed; non-critical failures\n  emit {\"event\":\"sync_warning\",\"reason\":\"exit_policy_default_changed\",\n  ...} so callers can detect that a partial failure was tolerated. Pass\n  --strict to exit non-zero on any per-resource failure. Exit is always\n  non-zero when every selected resource failed, regardless of --strict.",
+      "parameters": {
+        "properties": {
+          "agent": {
+            "description": "Set all agent-friendly defaults (--json --compact --no-input --no-color --yes) (default: false)",
+            "type": "boolean"
+          },
+          "compact": {
+            "description": "Return only key fields (id, name, status, timestamps) for minimal token usage (default: false)",
+            "type": "boolean"
+          },
+          "concurrency": {
+            "description": "Number of parallel sync workers (default: 4)",
+            "type": "number"
+          },
+          "config": {
+            "description": "Config file path",
+            "type": "string"
+          },
+          "csv": {
+            "description": "Output as CSV (table and array responses) (default: false)",
+            "type": "boolean"
+          },
+          "data-source": {
+            "description": "Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default: auto)",
+            "type": "string"
+          },
+          "db": {
+            "description": "Database path (default: ~/.local/share/uspto-patents-pp-cli/data.db)",
+            "type": "string"
+          },
+          "deliver": {
+            "description": "Route output to a sink: stdout (default), file:<path>, webhook:<url>",
+            "type": "string"
+          },
+          "dry-run": {
+            "description": "Show request without sending (default: false)",
+            "type": "boolean"
+          },
+          "full": {
+            "description": "Full resync (ignore previous checkpoint) (default: false)",
+            "type": "boolean"
+          },
+          "human-friendly": {
+            "description": "Enable colored output and rich formatting (default: false)",
+            "type": "boolean"
+          },
+          "idempotent": {
+            "description": "Treat already-existing create results as a successful no-op (default: false)",
+            "type": "boolean"
+          },
+          "json": {
+            "description": "Output as JSON (default: false)",
+            "type": "boolean"
+          },
+          "latest-only": {
+            "description": "Refresh head of each resource only; clears resume cursor and caps pages at 1. Mutually exclusive with --since (--since wins). (default: false)",
+            "type": "boolean"
+          },
+          "max-pages": {
+            "description": "Maximum pages to fetch per resource (0 = unlimited; cap-hit emits a sync_warning event) (default: 100)",
+            "type": "number"
+          },
+          "no-cache": {
+            "description": "Bypass response cache (default: false)",
+            "type": "boolean"
+          },
+          "no-color": {
+            "description": "Disable colored output (default: false)",
+            "type": "boolean"
+          },
+          "no-input": {
+            "description": "Disable all interactive prompts (for CI/agents) (default: false)",
+            "type": "boolean"
+          },
+          "plain": {
+            "description": "Output as plain tab-separated text (default: false)",
+            "type": "boolean"
+          },
+          "profile": {
+            "description": "Apply values from a saved profile (see 'uspto-patents-pp-cli profile list')",
+            "type": "string"
+          },
+          "quiet": {
+            "description": "Bare output, one value per line (default: false)",
+            "type": "boolean"
+          },
+          "rate-limit": {
+            "description": "Max requests per second (0 to disable) (default: 0)",
+            "type": "number"
+          },
+          "resources": {
+            "description": "Comma-separated resource types to sync",
+            "type": "string"
+          },
+          "select": {
+            "description": "Comma-separated fields to include in output (e.g. --select id,name,status)",
+            "type": "string"
+          },
+          "since": {
+            "description": "Incremental sync duration (e.g. 7d, 24h, 1w, 30m)",
+            "type": "string"
+          },
+          "strict": {
+            "description": "Exit non-zero on any per-resource failure (default: only critical failures or all-resource failure exit non-zero). (default: false)",
+            "type": "boolean"
+          },
+          "timeout": {
+            "description": "Request timeout (default: 30s)",
+            "type": "string"
+          },
+          "yes": {
+            "description": "Skip confirmation prompts (for agents and scripts) (default: false)",
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "workflow_archive",
+      "description": "Archive fetches all syncable resources from the API and stores them in a\nlocal SQLite database. Supports incremental sync (only new data since last run)\nand full resync. After archiving, use 'search' for instant full-text search.",
+      "parameters": {
+        "properties": {
+          "agent": {
+            "description": "Set all agent-friendly defaults (--json --compact --no-input --no-color --yes) (default: false)",
+            "type": "boolean"
+          },
+          "compact": {
+            "description": "Return only key fields (id, name, status, timestamps) for minimal token usage (default: false)",
+            "type": "boolean"
+          },
+          "config": {
+            "description": "Config file path",
+            "type": "string"
+          },
+          "csv": {
+            "description": "Output as CSV (table and array responses) (default: false)",
+            "type": "boolean"
+          },
+          "data-source": {
+            "description": "Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default: auto)",
+            "type": "string"
+          },
+          "db": {
+            "description": "Database path (default: ~/.local/share/uspto-patents-pp-cli/data.db)",
+            "type": "string"
+          },
+          "deliver": {
+            "description": "Route output to a sink: stdout (default), file:<path>, webhook:<url>",
+            "type": "string"
+          },
+          "dry-run": {
+            "description": "Show request without sending (default: false)",
+            "type": "boolean"
+          },
+          "full": {
+            "description": "Full re-archive (ignore previous sync state) (default: false)",
+            "type": "boolean"
+          },
+          "human-friendly": {
+            "description": "Enable colored output and rich formatting (default: false)",
+            "type": "boolean"
+          },
+          "idempotent": {
+            "description": "Treat already-existing create results as a successful no-op (default: false)",
+            "type": "boolean"
+          },
+          "json": {
+            "description": "Output as JSON (default: false)",
+            "type": "boolean"
+          },
+          "no-cache": {
+            "description": "Bypass response cache (default: false)",
+            "type": "boolean"
+          },
+          "no-color": {
+            "description": "Disable colored output (default: false)",
+            "type": "boolean"
+          },
+          "no-input": {
+            "description": "Disable all interactive prompts (for CI/agents) (default: false)",
+            "type": "boolean"
+          },
+          "plain": {
+            "description": "Output as plain tab-separated text (default: false)",
+            "type": "boolean"
+          },
+          "profile": {
+            "description": "Apply values from a saved profile (see 'uspto-patents-pp-cli profile list')",
+            "type": "string"
+          },
+          "quiet": {
+            "description": "Bare output, one value per line (default: false)",
+            "type": "boolean"
+          },
+          "rate-limit": {
+            "description": "Max requests per second (0 to disable) (default: 0)",
+            "type": "number"
+          },
+          "select": {
+            "description": "Comma-separated fields to include in output (e.g. --select id,name,status)",
+            "type": "string"
+          },
+          "timeout": {
+            "description": "Request timeout (default: 30s)",
+            "type": "string"
+          },
+          "yes": {
+            "description": "Skip confirmation prompts (for agents and scripts) (default: false)",
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "workflow_status",
+      "description": "Show local archive status and sync state for all resources",
+      "parameters": {
+        "properties": {
+          "agent": {
+            "description": "Set all agent-friendly defaults (--json --compact --no-input --no-color --yes) (default: false)",
+            "type": "boolean"
+          },
+          "compact": {
+            "description": "Return only key fields (id, name, status, timestamps) for minimal token usage (default: false)",
+            "type": "boolean"
+          },
+          "config": {
+            "description": "Config file path",
+            "type": "string"
+          },
+          "csv": {
+            "description": "Output as CSV (table and array responses) (default: false)",
+            "type": "boolean"
+          },
+          "data-source": {
+            "description": "Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default: auto)",
+            "type": "string"
+          },
+          "db": {
+            "description": "Database path",
+            "type": "string"
+          },
+          "deliver": {
+            "description": "Route output to a sink: stdout (default), file:<path>, webhook:<url>",
+            "type": "string"
+          },
+          "dry-run": {
+            "description": "Show request without sending (default: false)",
+            "type": "boolean"
+          },
+          "human-friendly": {
+            "description": "Enable colored output and rich formatting (default: false)",
+            "type": "boolean"
+          },
+          "idempotent": {
+            "description": "Treat already-existing create results as a successful no-op (default: false)",
+            "type": "boolean"
+          },
+          "json": {
+            "description": "Output as JSON (default: false)",
+            "type": "boolean"
+          },
+          "no-cache": {
+            "description": "Bypass response cache (default: false)",
+            "type": "boolean"
+          },
+          "no-color": {
+            "description": "Disable colored output (default: false)",
+            "type": "boolean"
+          },
+          "no-input": {
+            "description": "Disable all interactive prompts (for CI/agents) (default: false)",
+            "type": "boolean"
+          },
+          "plain": {
+            "description": "Output as plain tab-separated text (default: false)",
+            "type": "boolean"
+          },
+          "profile": {
+            "description": "Apply values from a saved profile (see 'uspto-patents-pp-cli profile list')",
+            "type": "string"
+          },
+          "quiet": {
+            "description": "Bare output, one value per line (default: false)",
+            "type": "boolean"
+          },
+          "rate-limit": {
+            "description": "Max requests per second (0 to disable) (default: 0)",
+            "type": "number"
+          },
+          "select": {
+            "description": "Comma-separated fields to include in output (e.g. --select id,name,status)",
+            "type": "string"
+          },
+          "timeout": {
+            "description": "Request timeout (default: 30s)",
+            "type": "string"
+          },
+          "yes": {
+            "description": "Skip confirmation prompts (for agents and scripts) (default: false)",
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    }
+  ]
+}

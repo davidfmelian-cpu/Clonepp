@@ -1,0 +1,283 @@
+{
+  "api_name": "uspto-patents",
+  "novelty_score": 0,
+  "alternatives": [
+    {
+      "name": "patent_mcp_server",
+      "url": "https://github.com/riemannzeta/patent_mcp_server",
+      "language": "Python",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 52,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "ip_tools",
+      "url": "https://github.com/parkerhancock/ip_tools",
+      "language": "Python",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 63,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "uspto-odp",
+      "url": "https://github.com/patent-dev/uspto-odp",
+      "language": "Go",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 53,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "bulk-file-loader",
+      "url": "https://github.com/patent-dev/bulk-file-loader",
+      "language": "Go",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 5,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "uspto-opendata-python",
+      "url": "https://github.com/ip-tools/uspto-opendata-python",
+      "language": "Python",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 10,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "fastpat",
+      "url": "https://github.com/iamlemec/fastpat",
+      "language": "Python",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 8,
+      "has_json_output": false,
+      "has_auth_support": false
+    }
+  ],
+  "gaps": [],
+  "patterns": [],
+  "recommendation": "proceed",
+  "researched_at": "2026-05-09T09:21:18Z",
+  "novel_features": [
+    {
+      "name": "Prosecution Timeline",
+      "command": "patent timeline",
+      "description": "See every prosecution event in chronological order — office actions, amendments, continuity filings, and PTAB proceedings merged into one stream",
+      "rationale": "Requires joining transactions, continuity events, and PTAB proceedings from three separate API sub-resources into a single sorted timeline",
+      "example": "uspto-patents-pp-cli patent timeline 14412875 --json",
+      "why_it_matters": "When evaluating a patent's prosecution strength, agents need the full event history in one call instead of querying three separate endpoints",
+      "group": "Prosecution intelligence"
+    },
+    {
+      "name": "Family Tree Traversal",
+      "command": "patent family",
+      "description": "Walk the full patent family tree — continuations, divisionals, and CIPs — rendered as an indented tree or flat table",
+      "rationale": "The continuity API returns only one level of parent/child relationships; this recursively traverses the entire family",
+      "example": "uspto-patents-pp-cli patent family 14412875 --json",
+      "why_it_matters": "Patent families often span dozens of related applications; agents evaluating IP portfolios need the full tree, not just direct parents and children",
+      "group": "Prosecution intelligence"
+    },
+    {
+      "name": "Portfolio Snapshot",
+      "command": "portfolio snapshot",
+      "description": "Get aggregate stats for any assignee's patent portfolio — filing counts, grant rates, art-unit distribution, and status breakdown",
+      "rationale": "Requires syncing all search results to local SQLite and running aggregate queries that no single API call can produce",
+      "example": "uspto-patents-pp-cli portfolio snapshot \"Apple Inc\" --json",
+      "why_it_matters": "Agents doing competitive intelligence need portfolio-level metrics, not individual application records",
+      "group": "Portfolio analytics"
+    },
+    {
+      "name": "Portfolio Diff",
+      "command": "portfolio diff",
+      "description": "See what changed in an assignee's patent portfolio since your last check — new filings, status changes, and ownership transfers",
+      "rationale": "Requires comparing current API results against a previously cached local snapshot — temporal diff that no live API call can provide",
+      "example": "uspto-patents-pp-cli portfolio diff \"Apple Inc\" --since 2026-04-01 --json",
+      "why_it_matters": "Agents monitoring competitor IP activity need change detection, not full portfolio dumps they have to diff themselves",
+      "group": "Portfolio analytics"
+    },
+    {
+      "name": "Batch Prosecution Pull",
+      "command": "patent batch-history",
+      "description": "Fetch prosecution history for a list of patents in one command — transactions, continuity, and assignments with automatic rate-limit throttling",
+      "rationale": "Orchestrates multiple API calls across rate-limited endpoints with combined output; piping search results into batch fetch is the core prior-art workflow",
+      "example": "uspto-patents-pp-cli patent batch-history 14412875 15123456 16789012 --json",
+      "why_it_matters": "Agents evaluating prior art need prosecution context for multiple patents without managing rate limits or individual API calls",
+      "group": "Prosecution intelligence"
+    },
+    {
+      "name": "Related-Art Cross-Reference",
+      "command": "related",
+      "description": "Find patents in your local cache that share the same art unit, assignee, or inventor as a given patent",
+      "rationale": "Requires multi-dimension join across synced SQLite tables — no single API call can cross-reference by art unit + assignee + inventor simultaneously",
+      "example": "uspto-patents-pp-cli related 14412875 --json",
+      "why_it_matters": "Agents doing prior-art search need to discover related patents by multiple dimensions, not just keyword search",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Prosecution One-Look",
+      "command": "patent one-look",
+      "description": "Get the full current state of any patent in one command — status, owner, family depth, PTA days, PTAB exposure, and attorney of record",
+      "rationale": "Calls 6+ API sub-resources in parallel and renders a single-screen summary; no single API endpoint returns this combined view",
+      "example": "uspto-patents-pp-cli patent one-look 14412875 --json",
+      "why_it_matters": "Agents evaluating a patent need the complete current picture without making half a dozen sequential API calls",
+      "group": "Prosecution intelligence"
+    }
+  ],
+  "novel_features_built": [
+    {
+      "name": "Prosecution Timeline",
+      "command": "patent timeline",
+      "description": "See every prosecution event in chronological order — office actions, amendments, continuity filings, and PTAB proceedings merged into one stream",
+      "rationale": "Requires joining transactions, continuity events, and PTAB proceedings from three separate API sub-resources into a single sorted timeline",
+      "example": "uspto-patents-pp-cli patent timeline 14412875 --json",
+      "why_it_matters": "When evaluating a patent's prosecution strength, agents need the full event history in one call instead of querying three separate endpoints",
+      "group": "Prosecution intelligence"
+    },
+    {
+      "name": "Family Tree Traversal",
+      "command": "patent family",
+      "description": "Walk the full patent family tree — continuations, divisionals, and CIPs — rendered as an indented tree or flat table",
+      "rationale": "The continuity API returns only one level of parent/child relationships; this recursively traverses the entire family",
+      "example": "uspto-patents-pp-cli patent family 14412875 --json",
+      "why_it_matters": "Patent families often span dozens of related applications; agents evaluating IP portfolios need the full tree, not just direct parents and children",
+      "group": "Prosecution intelligence"
+    },
+    {
+      "name": "Portfolio Snapshot",
+      "command": "portfolio snapshot",
+      "description": "Get aggregate stats for any assignee's patent portfolio — filing counts, grant rates, art-unit distribution, and status breakdown",
+      "rationale": "Requires syncing all search results to local SQLite and running aggregate queries that no single API call can produce",
+      "example": "uspto-patents-pp-cli portfolio snapshot \"Apple Inc\" --json",
+      "why_it_matters": "Agents doing competitive intelligence need portfolio-level metrics, not individual application records",
+      "group": "Portfolio analytics"
+    },
+    {
+      "name": "Portfolio Diff",
+      "command": "portfolio diff",
+      "description": "See what changed in an assignee's patent portfolio since your last check — new filings, status changes, and ownership transfers",
+      "rationale": "Requires comparing current API results against a previously cached local snapshot — temporal diff that no live API call can provide",
+      "example": "uspto-patents-pp-cli portfolio diff \"Apple Inc\" --since 2026-04-01 --json",
+      "why_it_matters": "Agents monitoring competitor IP activity need change detection, not full portfolio dumps they have to diff themselves",
+      "group": "Portfolio analytics"
+    },
+    {
+      "name": "Batch Prosecution Pull",
+      "command": "patent batch-history",
+      "description": "Fetch prosecution history for a list of patents in one command — transactions, continuity, and assignments with automatic rate-limit throttling",
+      "rationale": "Orchestrates multiple API calls across rate-limited endpoints with combined output; piping search results into batch fetch is the core prior-art workflow",
+      "example": "uspto-patents-pp-cli patent batch-history 14412875 15123456 16789012 --json",
+      "why_it_matters": "Agents evaluating prior art need prosecution context for multiple patents without managing rate limits or individual API calls",
+      "group": "Prosecution intelligence"
+    },
+    {
+      "name": "Related-Art Cross-Reference",
+      "command": "related",
+      "description": "Find patents in your local cache that share the same art unit, assignee, or inventor as a given patent",
+      "rationale": "Requires multi-dimension join across synced SQLite tables — no single API call can cross-reference by art unit + assignee + inventor simultaneously",
+      "example": "uspto-patents-pp-cli related 14412875 --json",
+      "why_it_matters": "Agents doing prior-art search need to discover related patents by multiple dimensions, not just keyword search",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Prosecution One-Look",
+      "command": "patent one-look",
+      "description": "Get the full current state of any patent in one command — status, owner, family depth, PTA days, PTAB exposure, and attorney of record",
+      "rationale": "Calls 6+ API sub-resources in parallel and renders a single-screen summary; no single API endpoint returns this combined view",
+      "example": "uspto-patents-pp-cli patent one-look 14412875 --json",
+      "why_it_matters": "Agents evaluating a patent need the complete current picture without making half a dozen sequential API calls",
+      "group": "Prosecution intelligence"
+    }
+  ],
+  "narrative": {
+    "display_name": "USPTO Patents",
+    "headline": "Every patent prosecution feature from every existing tool, plus offline search, family trees, and portfolio analytics no other CLI offers",
+    "value_prop": "Search and look up US patent applications, track prosecution history, traverse family trees, and monitor competitor portfolios — all with a local SQLite cache for offline search and cross-entity queries. Works with the USPTO Open Data Portal API.",
+    "auth_narrative": "Get a free API key from data.uspto.gov (requires ID.me identity verification). Set it with `export USPTO_API_KEY=your-key`. Run `doctor` to verify connectivity.",
+    "quickstart": [
+      {
+        "command": "uspto-patents-pp-cli doctor",
+        "comment": "Verify your API key and ODP connectivity"
+      },
+      {
+        "command": "uspto-patents-pp-cli patent list-applications --q 'applicationMetaData.firstInventorName:Tesla'",
+        "comment": "Search for patents by inventor"
+      },
+      {
+        "command": "uspto-patents-pp-cli patent get 14412875 --json",
+        "comment": "Look up a specific patent application"
+      },
+      {
+        "command": "uspto-patents-pp-cli patent timeline 14412875",
+        "comment": "See the full prosecution timeline"
+      },
+      {
+        "command": "uspto-patents-pp-cli sync --since 30d",
+        "comment": "Cache patent data from the last 30 days locally for offline search"
+      }
+    ],
+    "troubleshoots": [
+      {
+        "symptom": "403 Forbidden on every request",
+        "fix": "Set USPTO_API_KEY — get one free at data.uspto.gov/apis/getting-started (requires ID.me)"
+      },
+      {
+        "symptom": "429 Too Many Requests",
+        "fix": "ODP rate limit is 60 req/min. The CLI throttles automatically; if you see this, wait 60 seconds"
+      },
+      {
+        "symptom": "Patent number not found",
+        "fix": "Try the application number format (e.g., 14412875) instead of grant number (e.g., US9,123,456). The CLI auto-resolves but some edge cases need the app number."
+      },
+      {
+        "symptom": "Empty search results",
+        "fix": "Check field names — ODP uses applicationMetaData.firstInventorName, not 'inventor'. Run `patent list-applications --help` for available fields."
+      }
+    ],
+    "when_to_use": "Use the USPTO Patents CLI when you need to search US patent applications, look up prosecution history, check PTAB trial status, or analyze patent portfolios. Best for IP due diligence, prior-art searches, competitor monitoring, and patent landscape analysis. Ideal for agents that need structured patent data without managing API pagination or rate limits.",
+    "recipes": [
+      {
+        "title": "Prior art search with prosecution context",
+        "command": "uspto-patents-pp-cli patent list-applications --q 'machine learning neural network' --json --select applicationNumberText,applicationMetaData.firstInventorName,applicationMetaData.filingDate,applicationMetaData.applicationStatusDescriptionText",
+        "explanation": "Search for ML patents and extract key fields for analysis"
+      },
+      {
+        "title": "Full prosecution timeline",
+        "command": "uspto-patents-pp-cli patent timeline 14412875 --json --select date,eventType,description",
+        "explanation": "See every prosecution event for a patent in chronological order"
+      },
+      {
+        "title": "Competitor portfolio monitoring",
+        "command": "uspto-patents-pp-cli portfolio diff \"Google LLC\" --since 2026-04-01 --json --agent",
+        "explanation": "Check what changed in Google's patent portfolio since last month"
+      },
+      {
+        "title": "Patent family exploration",
+        "command": "uspto-patents-pp-cli patent family 14412875 --json --agent",
+        "explanation": "Walk the full continuity tree to find all related applications"
+      }
+    ],
+    "trigger_phrases": [
+      "search patents",
+      "look up patent",
+      "patent prosecution history",
+      "check PTAB status",
+      "patent portfolio analysis",
+      "use uspto"
+    ]
+  }
+}
